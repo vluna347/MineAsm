@@ -1,0 +1,27 @@
+#MineAsm Demo Code
+.eqv DIRT 1
+.eqv STONE 2
+.eqv WOOD 3
+.eqv LEFT 0
+.eqv RIGHT 1
+
+.text
+main:
+    spawn              # new world, player at (0,0) facing east
+    movi $t1, 1        # R1 = 1 (loop decrement)
+    move 2             # walk to (2,0)
+    mine STONE         # stone is at (3,0)
+    move 1             # step into the mined square
+    turn RIGHT         # face south
+    place WOOD         # wood at (3,1)
+    turn LEFT          # face east
+    movI $t7, 3        # R7 = loop counter
+
+loop:
+    move 1                  # walk forward one square
+    subr $t7, $t7, $t1      # counter = counter - 1 ($t1 holds, $t7 goes 3,2,1,0)
+    beqr $t7, $zero, done   # if counter reaches 0, branches out of loop to done
+    jump loop               # goes back to loop and repeats
+
+done:
+    halt
