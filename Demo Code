@@ -7,8 +7,8 @@
 
 .text
 main:
-    #spawn             # new world, player at (0,0) facing east
-    #movi $t1, 1       # R1 = 1 (loop decrement)
+    spawn             # new world, player at (0,0) facing east
+    movi $t1, 1       # R1 = 1 (loop decrement)
     move 2             # walk to (2,0)
     mine STONE         # stone is at (3,0)
     move 1             # step into the mined square
